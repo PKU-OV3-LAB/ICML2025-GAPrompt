@@ -1,0 +1,24 @@
+# GAPrompt: Geometry-Aware Point Cloud Prompt for 3D Vision Model
+
+Zixiang Ai, Zichen Liu, Yuanhang Lei, Zhenyu Cui, Xu Zou, Jiahuan Zhou. ICML 2025.
+
+## Abstract
+
+Pre-trained 3D vision models have gained significant attention for their promising performance on point cloud data. However, fully fine-tuning these models for downstream tasks is computationally expensive and storage-intensive. Existing parameter-efficient fine-tuning (PEFT) approaches, which focus primarily on input token prompting, struggle to achieve competitive performance due to their limited ability to capture the geometric information inherent in point clouds. To address this challenge, we propose a novel Geometry-Aware Point Cloud Prompt (GAPrompt) that leverages geometric cues to enhance the adaptability of 3D vision models. First, we introduce a Point Prompt that serves as an auxiliary input alongside the original point cloud, explicitly guiding the model to capture fine-grained geometric details. Additionally, we present a Point Shift Prompter designed to extract global shape information from the point cloud, enabling instance-specific geometric adjustments at the input level. Moreover, our proposed Prompt Propagation mechanism incorporates the shape information into the model’s feature extraction process, further strengthening its ability to capture essential geometric characteristics. Extensive experiments demonstrate that GAPrompt significantly outperforms state-of-the-art PEFT methods and achieves competitive results compared to full fine-tuning on various benchmarks, while utilizing only 2.19% of trainable parameters.
+
+## Evidence
+
+- GAPrompt appends a shared trainable point set to the shifted input before patch embedding, then propagates instance-conditioned prompts through a frozen 3D backbone. [f3](https://pku-ov3-lab.github.io/ICML2025-GAPrompt/evidence.html#f3)
+- On Point-FEMAE, 0.6M trainable parameters correspond to 2.19% of the full fine-tuning count. On PointGPT-L the corresponding pair is 2.0M and 0.55%. [t1](https://pku-ov3-lab.github.io/ICML2025-GAPrompt/evidence.html#t1)
+- Table 1 reports classification accuracy without test-time voting. The three ScanObjectNN splits and the 1,024-point ModelNet40 setting are distinct. [t1](https://pku-ov3-lab.github.io/ICML2025-GAPrompt/evidence.html#t1), [t5](https://pku-ov3-lab.github.io/ICML2025-GAPrompt/evidence.html#t5)
+- GAPrompt++ introduced instance-specific keypoints, multi-granular prompting, GSModel60 and uCO3D80. These datasets are not contributions of the ICML paper. [Publication record](https://doi.org/10.1109/TPAMI.2026.3729984)
+
+## Sources
+
+- [Publication record](https://proceedings.mlr.press/v267/ai25a.html)
+- [BibTeX](https://pku-ov3-lab.github.io/ICML2025-GAPrompt/citation.bib)
+- [Code](https://github.com/PKU-OV3-LAB/ICML2025-GAPrompt)
+- [Results with protocols](https://pku-ov3-lab.github.io/ICML2025-GAPrompt/data/results.json)
+- [Paper metadata](https://pku-ov3-lab.github.io/ICML2025-GAPrompt/paper.json)
+- [Original figures and tables](https://pku-ov3-lab.github.io/ICML2025-GAPrompt/evidence.html)
+- [Related publication](https://doi.org/10.1109/TPAMI.2026.3729984)

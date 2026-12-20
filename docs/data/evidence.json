@@ -1,0 +1,245 @@
+{
+  "pdf": "paper.pdf",
+  "pdf_sha256": "67ece5e79a2409f2df84514d54b08b13d6c9b3960fa895c0c62c74caeb0b2204",
+  "dpi": 252,
+  "objects": [
+    {
+      "id": "f1",
+      "label": "Figure 1",
+      "title": "Trainable parameters and accuracy",
+      "pdf_page": 1,
+      "bbox_pt": [
+        304,
+        169,
+        546,
+        367
+      ],
+      "file": "assets/paper/f1.png",
+      "width": 847,
+      "height": 694,
+      "sha256": "4bb3bc59c7f3a35a92ad0e5fe8192076538a48185953cae951b63f644a693af7",
+      "verbatim_pdf_text": "91   GAPrompt (Ours)\n                                                      Full Fine-Tuning\n      (%)          90\n\n          89               Point-PEFT                 Accuracy\n          88         DAPT\n                               IDPT              Overall\n          87\n\n\n             0 1% 2% 3% 4% 5% 6%          100%\n                Learnable Parameters / Total Parameters\n\n\nFigure 1. Our GAPrompt compares to full fine-tuning and existing\nPEFT methods. We compare the classification accuracy on the\nhardest variant of ScanObjectNN (Uy et al., 2019) based on pre-\ntrained Point-FEMAE (Zha et al., 2024)."
+    },
+    {
+      "id": "f2",
+      "label": "Figure 2",
+      "title": "Three ways to adapt a 3D backbone",
+      "pdf_page": 2,
+      "bbox_pt": [
+        52,
+        64,
+        546,
+        280
+      ],
+      "file": "assets/paper/f2.png",
+      "width": 1729,
+      "height": 756,
+      "sha256": "1f864f5aac54d8bd4349596f4f53207ff22f8629d558c35402cc40e88197d0e2",
+      "verbatim_pdf_text": "Self-supervised                                                                                                 Frozen\n                                   (a) Fine-tuning        (b) Prompt                            (c) GAPrompt (Ours)            Pre-training                                                                                                   Tunable\n\n                                                                  PS        +               Point Cloud                                                                                                                             Inputs                                                                                                                                                                                                                                                                  Prompter\n\n\n                                                                              Enhance                                 Tokens\n\n               Pre-training              Pre-trained             Pre-trained                                                Pre-trained          Backbone             Model              Model             Model                                        Model\n\n\n        Pre-training Tasks                               Downstream Tasks                                   Outputs\n\n\nFigure 2. Methods for adapting pre-trained 3D vision models. (a) Fine-tuning updates entire model parameters. (b) Prompt-based methods\nadapt the model to downstream tasks by reformulating the input at the token level. (c) Our proposed GAPrompt adapts the model by\ntuning explicit learnable point clouds and token prompts, enhanced with instance-specific shape features extracted by a geometry-aware\nprompter."
+    },
+    {
+      "id": "f3",
+      "label": "Figure 3",
+      "title": "Geometry-aware point prompts and propagation",
+      "pdf_page": 4,
+      "bbox_pt": [
+        52,
+        63,
+        546,
+        368
+      ],
+      "file": "assets/paper/f3.png",
+      "width": 1729,
+      "height": 1068,
+      "sha256": "f850c5305a5a2118927147d15da0c63609686d6d14fc2ee18bf2ee28fc29430e",
+      "verbatim_pdf_text": "Point Prompt   Shifted Input   Prompted Input                              Encoder Block       ×N\n                                                                                                                                         Frozen\n                                                                          Prompt Propagation\n                                                                                                                                          Tunable\n           +                                  EmbeddingToken\n                                                                                                                                                                 Self\n                                                   Raw Prompt Token                                                   FFN                                 Shift Head      Raw Input                                                                                                                                                                                                                                                                                Adapter                       Downstream                                      Shape Feature                                                                                                                                                                                     Attention\n                                                                                                                                                                                                       Head\n                       PS\n                                                                                      Enhanced                                                                                       Prompter                                                                                      Prompt Token\n                                                       Enhance\n\n                                            FPS&KNN        Prompt Inject      Feature Propagation          Multi-resolution            Feature\n           Grouping            Propagation\n                                                                      Eq.13                   Eq.15                   Eq.16                  Remapping\n                                                                                   Pointnet                                                         Pointnet            Eq.14\n\n\n       Geometry-Aware Point Shift Prompter                       Geometry-Aware Prompt Propagation\n\n               Input Token             Enhanced Prompt Token            Propagated Input Token             Local Center             Local Neighbor\n\n\nFigure 3. The overall pipeline of GAPrompt. The raw input point clouds are processed by Point Shift Prompter, generating instance-\nspecific shape features and shifted points. These shifted points are then combined with the Point Prompt and embedded into input tokens.\nThe shape features are further utilized to enhance the prompt tokens, which are concatenated with the input tokens. Subsequently, the\nconcatenated tokens are fed into Prompt Propagation, incorporating the instance shape information into the model’s feature extraction\nprocess. Finally, the propagated tokens are passed through pre-trained model blocks to produce results."
+    },
+    {
+      "id": "f4",
+      "label": "Figure 4",
+      "title": "Prompt injection and blending strength",
+      "pdf_page": 8,
+      "bbox_pt": [
+        51,
+        63,
+        293,
+        231
+      ],
+      "file": "assets/paper/f4.png",
+      "width": 848,
+      "height": 589,
+      "sha256": "e3a4859f5cb4add7d87ffcf51d9e29a28abed10dc8c65d3729b633d08fd5d83a",
+      "verbatim_pdf_text": "91.0\n                                                         90.67\n           90.5                       90.48\n                                              90.27   90.34\n                            90.13                                     90.25\n    (%)   90.0                    89.98            90.22   90.08\n                                              89.83\n                 89.55            89.75                      89.77             89.56\n           89.5                             89.71\n                 89.44                              89.52\n                                  89.38\n                                                             89.20         Accuracy   89.0 89.20                                                                               88.94                                   Rep. Before Self-attn.\n                 88.81               Rep. After Self-attn.                     88.62\n           88.5                          Per. Before Self-attn.\n                                           Per. After Self-attn.                      88.31\n           88.0\n                   0.10       0.20      0.30       0.50       0.70       1.40\n                  Prompt Enhancing Factor\n\nFigure 4. Ablation study of Prompt Propagation mechanism and\nprompt enhancing factor βp."
+    },
+    {
+      "id": "f5",
+      "label": "Figure 5",
+      "title": "Attention over the input points",
+      "pdf_page": 8,
+      "bbox_pt": [
+        304,
+        63,
+        546,
+        232
+      ],
+      "file": "assets/paper/f5.png",
+      "width": 847,
+      "height": 592,
+      "sha256": "76f45570213196482ae2c2b9d523169856870041bda8bdfa299fea36782e29e7",
+      "verbatim_pdf_text": "Fine-tuning\nFull\nGAPrompt\n       Airplane        Plant        Lamp       Flower Pot\n\nFigure 5. Visualization of attention position of GAPrompt and full\nfine-tuning. We visualize the attention scores of the [CLS] token\nto other point cloud tokens."
+    },
+    {
+      "id": "f7",
+      "label": "Figure 7",
+      "title": "Number and initialization of point prompts",
+      "pdf_page": 12,
+      "bbox_pt": [
+        52,
+        412,
+        291,
+        589
+      ],
+      "file": "assets/paper/f7.png",
+      "width": 837,
+      "height": 620,
+      "sha256": "66f3d584e1d4eb7dcfee067afa71c48249a92a9eb777728cdbc9d773a6e769ca",
+      "verbatim_pdf_text": "91.0\n                                             90.67\n          90.5                         90.41\n                                         90.21          90.24\n   (%)  90.0\n                                  89.79            89.88\n                89.76                                               89.59          89.5\n                       89.42         Accuracy  89.0                                             89.14\n                                                                             88.87\n          88.5                   Uniform\n                                     Cluster                            88.43\n          88.0\n                5        10       20       30       64       128\n                            Point Number\n\nFigure 7. Ablation study of Point Prompt number P and ini-\ntialization distribution."
+    },
+    {
+      "id": "f8",
+      "label": "Figure 8",
+      "title": "Shape-conditioned adapters",
+      "pdf_page": 12,
+      "bbox_pt": [
+        319,
+        412,
+        546,
+        590
+      ],
+      "file": "assets/paper/f8.png",
+      "width": 795,
+      "height": 623,
+      "sha256": "3ed3b6e50d92a17d71f94e848ff9e5b8af8e0f071246f96b810be61d8796229d",
+      "verbatim_pdf_text": "90.67\n        90.5\n                                           90.47           90.38\n   (%)\n        90.0\n                                89.98                                 90.00\n              89.86       Accuracy                                 Adapter Tuning\n        89.5\n\n\n                 0.10       0.20      0.30       0.50       0.70       1.40\n                    Adapter Enhancing Factor\n\n\nFigure 8. Ablation study on the impact of the adapter enhanc-\ning factor βa when augmented with shape features."
+    },
+    {
+      "id": "f9",
+      "label": "Figure 9",
+      "title": "Classification features on ScanObjectNN",
+      "pdf_page": 13,
+      "bbox_pt": [
+        52,
+        63,
+        546,
+        222
+      ],
+      "file": "assets/paper/f9.png",
+      "width": 1729,
+      "height": 557,
+      "sha256": "fc0dce564f31211603494009bb26e9b8d1763e7186ef4f1ac5f6bcbcdb96afd7",
+      "verbatim_pdf_text": "Param: 0.3M Acc: 79.23%  Param: 27.4M Acc: 90.22%  Param: 1.7M Acc: 88.38%  Param: 1.1M Acc: 88.51%  Param: 0.7M Acc: 89.35%  Param: 0.6M Acc: 90.67%\n\n     (a) Linear Probing            (b) Full Fine-tuning                   (c) IDPT                     (d) DAPT                    (e) Point-PEFT               (f) GAPrompt (Ours)\n\n\n\nFigure 9. The t-SNE visualizations from the test sets of ScanObjectNN (PB T50 RS) using a pre-trained Point-FEMAE with different\ntuning strategies. We extract the final classification features from the top linear layer for t-SNE visualizations."
+    },
+    {
+      "id": "f10",
+      "label": "Figure 10",
+      "title": "Inputs to the downstream head",
+      "pdf_page": 13,
+      "bbox_pt": [
+        52,
+        225,
+        546,
+        348
+      ],
+      "file": "assets/paper/f10.png",
+      "width": 1729,
+      "height": 431,
+      "sha256": "93e34aa5ae2d2ff4925f819814c089e1eec27c113a5402a3d827d7fa6a772b85",
+      "verbatim_pdf_text": "Downstream Task Head               Downstream Task Head               Downstream Task Head              Downstream Task Head                       91.0                               90.67\n                                 Max Pooling                   Max Pooling   Max Pooling           Max Pooling              (%)  90.590.0             89.69    90.04\n                                                                                                                                                                                                                                                 89.5    89.45\n       Patch Tokens     Prompts              Patch Tokens     Prompts              Patch Tokens     Prompts                 Patch Tokens                              89.0\n                                                        …[CLS]    …     …                 [CLS]    …     …                 [CLS]    …     …                       [CLS]                                                                                                                                                                                                                                                      ShapeFeature                 Accuracy\n\n       Last Transformer Block                  Last Transformer Block                  Last Transformer Block                 Last Transformer Block\n                                                                                                                                                                                            (a)    (b)     (c)    (d)\n              (a) [CLS]                         (b) [CLS]+Patch Token               (c) [CLS]+Patch Token+Prompt     (d) [CLS]+Patch Token+Shape Feature\n\n\n\n                               Figure 10. Ablation study on different input for downstream head."
+    },
+    {
+      "id": "t1",
+      "label": "Table 1",
+      "title": "Classification accuracy and trainable parameters",
+      "pdf_page": 6,
+      "bbox_pt": [
+        52,
+        66,
+        546,
+        516
+      ],
+      "file": "assets/paper/t1.png",
+      "width": 1729,
+      "height": 1575,
+      "sha256": "9453812adb6c0003984f703cd7cec4f164647b226bbe906dd29db7f69d540c9b",
+      "verbatim_pdf_text": "Table 1. Classification on three variants of the ScanObjectNN and the ModelNet40, including the number of trainable parameters (Param)\nand overall accuracy (Acc). We report ScanObjectNN and ModelNet40 results without voting.\n\n                                                                   ScanObjectNN               ModelNet40\n   Method          Reference    Param.(M) ↓   FLOPs(G) ↓\n                                              OBJ BG     OBJ ONLY   PB T50 RS    Acc. (%) ↑\n\n                                                        Full Fine-Tuning\n\n  OcCo         ICCV 21        22.1            4.8       84.85          85.54          78.79          92.1\n   Point-BERT    CVPR 22        22.1            4.8       87.43          88.12          83.07          92.7\n   MaskPoint     ECCV 22        22.1                -        89.70          89.30          84.60          93.8\n   Point-MAE    ECCV 22        22.1            4.8       90.02          88.29          85.18          93.2\n   Point-M2AE    NeurIPS 22       15.3            3.6       91.22          88.81          86.43          93.4\n  ReCon        ICML 23        43.6            5.3       94.15          93.12          89.73          93.9\n   PointGPT-L     NeurIPS 23      360.5          67.7       97.20          96.60          93.40          94.1\n   Point-FEMAE   AAAI 24        27.4            5.0       95.18          93.29          90.22          94.0\n\n                                                             Efficient Fine-Tuning\n\n   Point-MAE    CVPR 22    22.1(100%)        4.8       90.02          88.29          85.18          93.2\n\n  +IDPT        ICCV 23     1.7(7.69%)         7.2       91.22(+1.20)   90.02(+1.73)   84.94(-0.24)    93.3(+0.1)\n  +DAPT       CVPR 24     1.1(4.97%)         5.0       90.88(+0.86)   90.19(+1.90)   85.08(-0.10)    93.5(+0.3)\n   +Point-PEFT    AAAI 24     0.7(3.17%)         7.0        89.33(-0.69)    88.98(+0.69)   84.42(-0.76)    94.2(+1.0)\n  +GAPrompt    This Paper   0.6(2.71%)        5.0       91.91(+1.89)   90.19(+1.90)   85.57(+0.39)   94.2(+1.0)\n\n  ReCon        ICML 23    43.6(100%)        5.3       94.15          93.12          89.73          93.9\n\n  +IDPT        ICCV 23     1.7(3.90%)         7.2        93.29(-0.86)    91.57(-1.55)    87.27(-2.46)    93.4(-0.5)\n  +DAPT       CVPR 24     1.1(2.52%)         5.0       94.32(+0.17)   92.43(-0.69)    89.38(-0.35)    93.5(-0.4)\n   +Point-PEFT    AAAI 24     0.7(1.61%)         7.0        92.94(-1.21)    91.57(-1.55)    89.07(-0.66)    93.8(-0.1)\n  +GAPrompt    This Paper   0.6(1.38%)        5.0       94.49(+0.34)   92.60(-0.52)    89.76(+0.03)   94.0(+0.1)\n\n   PointGPT-L     NeurIPS 23   360.5(100%)       67.7       97.20          96.60          93.40          94.1\n\n  +IDPT        ICCV 23    10.0(2.77%)       75.2       98.11(+0.91)   96.04(-0.56)    92.99(-0.41)    93.4(-0.7)\n  +DAPT       CVPR 24     4.2(1.17%)        71.6       98.11(+0.91)   96.21(-0.39)    93.02(-0.38)    94.2(+0.1)\n   +Point-PEFT    AAAI 24     3.1(0.86%)        73.2       97.76(+0.56)   96.21(-0.39)    93.11(-0.29)    93.9(-0.2)\n  +GAPrompt    This Paper   2.0(0.55%)       71.8       98.97(+1.77)   96.73(+0.13)   94.31(+0.91)   96.2(+2.1)\n\n   Point-FEMAE   AAAI 24    27.4(100%)        5.0       95.18          93.29          90.22          94.0\n\n  +IDPT        ICCV 23     1.7(6.20%)         7.2        92.94(-2.24)    90.88(-2.41)    88.38(-1.84)    93.4(-0.6)\n  +DAPT       CVPR 24     1.1(4.01%)         5.0        93.98(-1.20)    92.25(-1.04)    88.51(-1.71)    93.2(-0.8)\n   +Point-PEFT    AAAI 24     0.7(2.55%)         7.0        94.32(-0.86)    92.94(-0.35)    89.35(-0.87)    94.3(+0.3)\n  +GAPrompt    This Paper   0.6(2.19%)        5.0       95.53(+0.35)   93.63(+0.34)   90.67(+0.45)   94.5(+0.5)"
+    },
+    {
+      "id": "t2",
+      "label": "Table 2",
+      "title": "Prompting and adapter baselines",
+      "pdf_page": 7,
+      "bbox_pt": [
+        52,
+        62,
+        293,
+        251
+      ],
+      "file": "assets/paper/t2.png",
+      "width": 844,
+      "height": 662,
+      "sha256": "671d2388d1c22ac5caab62d6decdc03c43b1ec603009e2f2102f113246f02673",
+      "verbatim_pdf_text": "Table 2. Comparisons of PEFT methods from NLP and 2D Vision\non the hardest variant of ScanObjectNN.\n\n         Method          Param. (M)   Acc.\n\n         Point-MAE          22.1      85.18\n           Linear Probing        0.3       75.99\n\n            Prefix Tuning         0.7       77.72\n        VPT                  0.4       81.09\n           Adapter Tuning       0.9       83.93\n        LoRA                0.9       81.74\n         SSF                  0.4       82.58\n          AdapterFormer        0.9       83.45\n\n        GAPrompt           0.6       85.57"
+    },
+    {
+      "id": "t3",
+      "label": "Table 3",
+      "title": "Cumulative component ablation",
+      "pdf_page": 7,
+      "bbox_pt": [
+        304,
+        63,
+        545,
+        140
+      ],
+      "file": "assets/paper/t3.png",
+      "width": 844,
+      "height": 270,
+      "sha256": "fcc427d8827da3ab970e696de477fec7f2cc012eb49f9b310fa2950f7bd91859",
+      "verbatim_pdf_text": "Table 3. The effect of components in our GAPrompt.\n\nPoint Prompt   PS-Prompter  Prompt Propagation   Acc.\n   ✓                  -                      -            87.85\n   ✓       ✓                      -            89.34\n   ✓       ✓        ✓           90.67"
+    },
+    {
+      "id": "t4",
+      "label": "Table 4",
+      "title": "Effects of the Point Shift Prompter",
+      "pdf_page": 7,
+      "bbox_pt": [
+        304,
+        141,
+        545,
+        218
+      ],
+      "file": "assets/paper/t4.png",
+      "width": 844,
+      "height": 270,
+      "sha256": "ba526478c74f752598471d830c9d72e77020d246ebe5b2bd783e8eac524ff8f9",
+      "verbatim_pdf_text": "Table 4. Ablation study on Point Shift Prompter.\n\nShift Head  Prompt Enhance  Adapter Enhance    Acc.\n  ✓                  -                      -           88.23\n  ✓       ✓                      -           89.71\n  ✓       ✓        ✓           90.67"
+    },
+    {
+      "id": "t5",
+      "label": "Table 5",
+      "title": "Training settings by dataset",
+      "pdf_page": 11,
+      "bbox_pt": [
+        92,
+        230,
+        520,
+        474
+      ],
+      "file": "assets/paper/t5.png",
+      "width": 1498,
+      "height": 854,
+      "sha256": "01063b7fe7f0407621e297b825dbd21a2d3a55e9e3d937ab5170a42d085cb168",
+      "verbatim_pdf_text": "Table 5. Training details for downstream fine-tuning.\n\n                                                 ScanObjectNN                     ModelNet\nDataset\n                         OBJ BG        OBJ ONLY        PB T50 RS        1K\n\nOptimizer                AdamW        AdamW         AdamW       AdamW\n\nLearning rate                        5e-4                5e-4                  5e-4              5e-4\n\nWeight decay                       5e-2                5e-2                  5e-2              5e-2\n\nLearning rate scheduler              cosine               cosine                cosine             cosine\n\nTraining epochs                   400               400                400             400\n\nWarmup epochs                   10                10                 10              10\n\nBatch size                        32                32                 32              32\n\nPoint Prompt number               20                10                 20               5\n\nPrompt enhancing factor               0.5                  0.5                    0.5                0.5\n\nAdapter enhancing factor              0.5                  0.5                    0.5                0.5\n\nNumber of points                 2048              2048               2048            1024\n\nNumber of point patches            128               128                128              64\n\nPoint patch size                    32                32                 32              32"
+    }
+  ]
+}

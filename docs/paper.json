@@ -1,0 +1,96 @@
+{
+  "short": "GAPrompt",
+  "title": "GAPrompt: Geometry-Aware Point Cloud Prompt for 3D Vision Model",
+  "authors": [
+    "Zixiang Ai",
+    "Zichen Liu",
+    "Yuanhang Lei",
+    "Zhenyu Cui",
+    "Xu Zou",
+    "Jiahuan Zhou"
+  ],
+  "venue": "ICML 2025",
+  "publication": "Proceedings of the 42nd International Conference on Machine Learning",
+  "volume": "267",
+  "pages": "796–808",
+  "year": "2025",
+  "arxiv": "2505.04119",
+  "publisher": "https://proceedings.mlr.press/v267/ai25a.html",
+  "repo": "https://github.com/PKU-OV3-LAB/ICML2025-GAPrompt",
+  "source": "PMLR proceedings PDF",
+  "canonical": "https://pku-ov3-lab.github.io/ICML2025-GAPrompt/",
+  "brief": "To address this challenge, we propose a novel Geometry-Aware Point Cloud Prompt (GAPrompt) that leverages geometric cues to enhance the adaptability of 3D vision models.",
+  "abstract": "Pre-trained 3D vision models have gained significant attention for their promising performance on point cloud data. However, fully fine-tuning these models for downstream tasks is computationally expensive and storage-intensive. Existing parameter-efficient fine-tuning (PEFT) approaches, which focus primarily on input token prompting, struggle to achieve competitive performance due to their limited ability to capture the geometric information inherent in point clouds. To address this challenge, we propose a novel Geometry-Aware Point Cloud Prompt (GAPrompt) that leverages geometric cues to enhance the adaptability of 3D vision models. First, we introduce a Point Prompt that serves as an auxiliary input alongside the original point cloud, explicitly guiding the model to capture fine-grained geometric details. Additionally, we present a Point Shift Prompter designed to extract global shape information from the point cloud, enabling instance-specific geometric adjustments at the input level. Moreover, our proposed Prompt Propagation mechanism incorporates the shape information into the model’s feature extraction process, further strengthening its ability to capture essential geometric characteristics. Extensive experiments demonstrate that GAPrompt significantly outperforms state-of-the-art PEFT methods and achieves competitive results compared to full fine-tuning on various benchmarks, while utilizing only 2.19% of trainable parameters.",
+  "topics": [
+    "point cloud classification",
+    "parameter-efficient fine-tuning",
+    "3D visual prompting",
+    "frozen 3D Transformer",
+    "geometry-aware prompts"
+  ],
+  "related_work": {
+    "title": "GAPrompt++: Multi-Granular Geometry-Aware Point Cloud Prompt for 3D Vision Model",
+    "publication_record": "https://doi.org/10.1109/TPAMI.2026.3729984",
+    "planned_project_url": "https://pku-ov3-lab.github.io/GAPromptPlus/"
+  },
+  "resources": {
+    "datasets": "https://github.com/PKU-OV3-LAB/ICML2025-GAPrompt#dataset",
+    "weights_and_logs": "https://github.com/PKU-OV3-LAB/ICML2025-GAPrompt#checkpoint-release",
+    "released_task_checkpoints": [
+      "https://github.com/zhoujiahuan1991/ICML2025-GAPrompt/releases/download/ckpts/Point-MAE-hardest.pth",
+      "https://github.com/zhoujiahuan1991/ICML2025-GAPrompt/releases/download/ckpts/Point-MAE-objbg.pth",
+      "https://github.com/zhoujiahuan1991/ICML2025-GAPrompt/releases/download/ckpts/Point-MAE-objonly.pth",
+      "https://github.com/zhoujiahuan1991/ICML2025-GAPrompt/releases/download/ckpts/Point-MAE-modelnet.pth",
+      "https://github.com/zhoujiahuan1991/ICML2025-GAPrompt/releases/download/ckptsV2/ReCon-hardest.pth",
+      "https://github.com/zhoujiahuan1991/ICML2025-GAPrompt/releases/download/ckptsV2/ReCon-objbg.pth",
+      "https://github.com/zhoujiahuan1991/ICML2025-GAPrompt/releases/download/ckptsV2/ReCon-objonly.pth",
+      "https://github.com/zhoujiahuan1991/ICML2025-GAPrompt/releases/download/ckptsV2/ReCon-modelnet.pth",
+      "https://github.com/zhoujiahuan1991/ICML2025-GAPrompt/releases/download/ckptsV2/Point-FEMAE-hardest.pth",
+      "https://github.com/zhoujiahuan1991/ICML2025-GAPrompt/releases/download/ckptsV2/Point-FEMAE-objbg.pth",
+      "https://github.com/zhoujiahuan1991/ICML2025-GAPrompt/releases/download/ckptsV2/Point-FEMAE-objonly.pth",
+      "https://github.com/zhoujiahuan1991/ICML2025-GAPrompt/releases/download/ckptsV2/Point-FEMAE-modelnet.pth"
+    ]
+  },
+  "data_files": {
+    "reported_results": "data/results.json",
+    "figures_tables_and_text": "data/evidence.json",
+    "bibtex": "citation.bib"
+  },
+  "evidence_notes": [
+    {
+      "topic": "Point-level prompting",
+      "statement": "GAPrompt appends a shared trainable point set to the shifted input before patch embedding, then propagates instance-conditioned prompts through a frozen 3D backbone.",
+      "evidence": [
+        "evidence.html#f3"
+      ]
+    },
+    {
+      "topic": "Trainable parameters",
+      "statement": "On Point-FEMAE, 0.6M trainable parameters correspond to 2.19% of the full fine-tuning count. On PointGPT-L the corresponding pair is 2.0M and 0.55%.",
+      "evidence": [
+        "evidence.html#t1"
+      ]
+    },
+    {
+      "topic": "Classification protocol",
+      "statement": "Table 1 reports classification accuracy without test-time voting. The three ScanObjectNN splits and the 1,024-point ModelNet40 setting are distinct.",
+      "evidence": [
+        "evidence.html#t1",
+        "evidence.html#t5"
+      ]
+    },
+    {
+      "topic": "Related journal extension",
+      "statement": "GAPrompt++ introduced instance-specific keypoints, multi-granular prompting, GSModel60 and uCO3D80. These datasets are not contributions of the ICML paper.",
+      "evidence": [
+        "https://doi.org/10.1109/TPAMI.2026.3729984"
+      ]
+    }
+  ],
+  "bibliography": {
+    "format": "application/x-bibtex",
+    "file": "citation.bib",
+    "publication_record": "https://proceedings.mlr.press/v267/ai25a.html"
+  },
+  "source_passages": "data/passages.json"
+}
