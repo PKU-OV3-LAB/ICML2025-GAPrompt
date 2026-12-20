@@ -31,6 +31,39 @@ Pre-trained 3D vision models have gained significant attention for their promisi
 
 To address this challenge, we propose a novel Geometry-Aware Point Cloud Prompt (GAPrompt) that leverages geometric cues to enhance the adaptability of 3D vision models. First, we introduce a Point Prompt that serves as an auxiliary input alongside the original point cloud, explicitly guiding the model to capture fine-grained geometric details. Additionally, we present a Point Shift Prompter designed to extract global shape information from the point cloud, enabling instance-specific geometric adjustments at the input level. Moreover, our proposed Prompt Propagation mechanism incorporates the shape information into the model's feature extraction process, further strengthening its ability to capture essential geometric characteristics. Extensive experiments demonstrate that GAPrompt significantly outperforms state-of-the-art PEFT methods and achieves competitive results compared to full fine-tuning on various benchmarks, while utilizing only 2.19\% of trainable parameters.
 
+## Research overview
+
+Point cloud classifiers group points before embedding them. GAPrompt changes the geometry at this early stage: a shared set of learnable points augments each shape, an instance-conditioned shift adjusts observed points, and Prompt Propagation carries geometry into the frozen network.
+
+## Quick start
+
+For Point-MAE on ScanObjectNN PB_T50_RS, complete the CUDA [installation](#environment), set the dataset root in `cfgs/dataset_configs/ScanObjectNN_hardest.yaml`, then run from this repository root. The original launcher pins CUDA device 3 in `main.py`; on a single-GPU system change that assignment to `0`.
+
+```bash
+mkdir -p pretrained_bases
+curl -fL https://github.com/Pang-Yatian/Point-MAE/releases/download/main/pretrain.pth -o pretrained_bases/mae_base.pth
+python main.py --config cfgs/gaprompt_scan_hardest.yaml --ckpts pretrained_bases/mae_base.pth
+```
+The [checkpoint release](#checkpoint-release) pairs each published downstream checkpoint with its training log and exact configuration.
+
+## Selected results
+
+Table 1 · Overall accuracy (%), no test-time voting. Compare methods within a backbone. Percentages of trainable parameters use the corresponding full backbone as denominator.
+
+| Backbone | Method | Trainable (%) | PB_T50_RS | ModelNet40 |
+| --- | --- | --- | --- | --- |
+| Point-MAE | Full fine-tuning | 100 | 85.18 | 93.2 |
+| Point-MAE | GAPrompt | 2.71 | 85.57 | 94.2 |
+| Point-FEMAE | Full fine-tuning | 100 | 90.22 | 94.0 |
+| Point-FEMAE | GAPrompt | 2.19 | 90.67 | 94.5 |
+
+[Experimental data](docs/data/results.json) · [Paper metadata](research.json) · [Model card](https://huggingface.co/zxAi/GAPrompt) · [Publication](https://proceedings.mlr.press/v267/ai25a.html).
+
+The ICML paper evaluates object classification. GSModel60, uCO3D80, the instance-specific Keypoint Prompter and the broader segmentation experiments belong to the journal extension.
+
+**Related papers.** [VGP](https://github.com/PKU-OV3-LAB/ICML2025-VGP) · [GAPrompt++](https://github.com/PKU-OV3-LAB/GAPromptPlus) · [3R-Adapter](https://github.com/PKU-OV3-LAB/3R-Adapter).
+
+
 ## Main Results
 Classification on three variants of the ScanObjectNN and the ModelNet40, including the number of trainable parameters (Param) and overall accuracy (Acc). We report ScanObjectNN and ModelNet40 results without voting.
 
@@ -70,7 +103,7 @@ For reproducibility, logs and checkpoints of parameter-efficient fine-tuned mode
 
 Create a conda environment and install basic dependencies:
 ```bash
-git clone git@github.com:zhoujiahuan1991/ICML2025-GAPrompt.git
+git clone https://github.com/PKU-OV3-LAB/ICML2025-GAPrompt.git
 cd ICML2025-GAPrompt
 
 # Not necessary
