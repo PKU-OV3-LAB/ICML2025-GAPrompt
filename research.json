@@ -11,7 +11,7 @@
   "venue": "ICML 2025",
   "arxiv": "2505.04119",
   "publication": "https://proceedings.mlr.press/v267/ai25a.html",
-  "project": "https://pku-ov3-lab.github.io/ICML2025-GAPrompt/",
+  "project": "https://azx030512.github.io/papers/gaprompt/",
   "code": "https://github.com/PKU-OV3-LAB/ICML2025-GAPrompt",
   "topic_keywords": [
     "point-cloud",

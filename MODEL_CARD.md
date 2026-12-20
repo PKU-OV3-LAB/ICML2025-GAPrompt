@@ -14,7 +14,7 @@ library_name: pytorch
 
 Point cloud classifiers group points before embedding them. GAPrompt changes the geometry at this early stage: a shared set of learnable points augments each shape, an instance-conditioned shift adjusts observed points, and Prompt Propagation carries geometry into the frozen network.
 
-[ICML 2025 paper](https://proceedings.mlr.press/v267/ai25a.html) · [arXiv](https://arxiv.org/abs/2505.04119) · [Project](https://pku-ov3-lab.github.io/ICML2025-GAPrompt/) · [Code](https://github.com/PKU-OV3-LAB/ICML2025-GAPrompt)
+[ICML 2025 paper](https://proceedings.mlr.press/v267/ai25a.html) · [arXiv](https://arxiv.org/abs/2505.04119) · [Project](https://azx030512.github.io/papers/gaprompt/) · [Code](https://github.com/PKU-OV3-LAB/ICML2025-GAPrompt)
 
 ## Model and weight availability
 
