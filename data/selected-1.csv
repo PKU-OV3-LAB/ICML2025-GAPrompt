@@ -1,0 +1,9 @@
+backbone,method,trainable_params_M,trainable_fraction_percent,ScanObjectNN_OBJ_BG,ScanObjectNN_OBJ_ONLY,ScanObjectNN_PB_T50_RS,ModelNet40
+Point-MAE,Full fine-tuning,22.1,100,90.02,88.29,85.18,93.2
+Point-MAE,GAPrompt,0.6,2.71,91.91,90.19,85.57,94.2
+ReCon,Full fine-tuning,43.6,100,94.15,93.12,89.73,93.9
+ReCon,GAPrompt,0.6,1.38,94.49,92.6,89.76,94.0
+PointGPT-L,Full fine-tuning,360.5,100,97.2,96.6,93.4,94.1
+PointGPT-L,GAPrompt,2.0,0.55,98.97,96.73,94.31,96.2
+Point-FEMAE,Full fine-tuning,27.4,100,95.18,93.29,90.22,94.0
+Point-FEMAE,GAPrompt,0.6,2.19,95.53,93.63,90.67,94.5
